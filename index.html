@@ -219,6 +219,107 @@
             .contact-form { padding: 2rem 1.5rem; }
             .cat-item h3 { font-size: 1.2rem; }
         }
+        /* =========================
+   MOBILE FINAL FIXES
+   ========================= */
+
+@media (max-width: 768px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* NAV FIX */
+  nav {
+    padding: 0.8rem 1.2rem;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: var(--bg);
+    padding: 2rem 1rem;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    z-index: 999;
+  }
+
+  .nav-links.active {
+    display: flex;
+    animation: slideDown 0.4s ease forwards;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    padding: 0.5rem 0;
+  }
+
+  /* HERO */
+  .hero {
+    height: 90vh;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  /* LOOKBOOK */
+  .lookbook-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* CATEGORY */
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-item {
+    height: 380px;
+  }
+
+  /* ARTISAN */
+  .artisan-section {
+    flex-direction: column;
+  }
+
+  .artisan-image img {
+    height: 350px;
+  }
+
+  /* BOUTIQUE */
+  .boutique-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* CONTACT */
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .contact-form {
+    padding: 2rem 1.5rem;
+  }
+
+  /* BUTTONS */
+  .btn {
+    padding: 1rem 2.5rem;
+    font-size: 0.75rem;
+  }
+}
+
     </style>
 </head>
 <body>
