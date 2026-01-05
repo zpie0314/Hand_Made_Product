@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | The Soul of Indian Craft</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #1c1c1c;
+            --accent: #b8860b; 
+            --bg: #fdfbf7;      
+            --card-bg: #ffffff;
+            --text-muted: #7a7a7a;
+            --white: #ffffff;
+            --nav-bg: rgba(253, 251, 247, 0.9);
+            --transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            --whatsapp: #25D366;
+        }
+
+        [data-theme="dark"] {
+            --primary: #f5f5f5;
+            --accent: #d4af37;
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text-muted: #999;
+            --nav-bg: rgba(15, 15, 15, 0.9);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease;
+        }
+
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+
+        /* --- Floating Navigation --- */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 5%;
+            right: 5%;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            border: 1px solid rgba(184, 134, 11, 0.1);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            top: 0; left: 0; right: 0;
+            border-radius: 0;
+            padding: 1rem 5%;
+            border-bottom: 1px solid rgba(184, 134, 11, 0.2);
+        }
+
+        .logo { font-size: 1.6rem; font-weight: 700; letter-spacing: 4px; text-decoration: none; color: var(--primary); text-transform: uppercase; }
+        .nav-links { display: flex; gap: 3rem; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* --- WhatsApp Floating Button --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .whatsapp-float:hover { transform: scale(1.1) rotate(5deg); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+            color: white;
+            padding: 0 5%;
+        }
+        .hero-content { opacity: 0; transform: translateY(40px); animation: fadeInUp 1.5s forwards 0.5s; }
+        .hero h1 { font-size: clamp(3.5rem, 10vw, 6rem); font-weight: 400; line-height: 1.1; margin-bottom: 1.5rem; }
+        
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3.5rem;
+            background: var(--primary);
+            color: var(--bg);
+            text-decoration: none;
+            border: 1px solid var(--primary);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .btn:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
+
+        /* --- Sections --- */
+        .section { padding: 120px 5%; }
+        .section-label { text-align: center; margin-bottom: 4rem; }
+        .section-label p { color: var(--accent); text-transform: uppercase; letter-spacing: 4px; font-size: 0.8rem; margin-bottom: 10px; }
+        
+        /* --- NEW: Lookbook Grid --- */
+        .lookbook-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 300px);
+            gap: 20px;
+            padding: 0 5%;
+        }
+        .look-item { overflow: hidden; position: relative; border-radius: 4px; }
+        .look-item img { width: 100%; height: 100%; object-fit: cover; transition: 1s ease; }
+        .look-item:hover img { transform: scale(1.1); }
+        .look-1 { grid-column: 1 / 3; grid-row: 1 / 3; }
+        .look-2 { grid-column: 3 / 5; grid-row: 1 / 2; }
+
+        /* --- NEW: Video/Process Section --- */
+        .process-video {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1565191999001-551c187427bb?auto=format&fit=crop&q=80&w=2000') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        /* --- NEW: Boutique Locator --- */
+        .boutique-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            text-align: center;
+        }
+        .boutique-card { padding: 40px; border: 1px solid rgba(184, 134, 11, 0.1); transition: 0.3s; }
+        .boutique-card:hover { border-color: var(--accent); }
+
+        .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .cat-item { position: relative; height: 550px; overflow: hidden; display: flex; align-items: flex-end; padding: 2.5rem; color: white; text-decoration: none; }
+        .cat-item img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: 1.5s ease; }
+        .cat-item:hover img { transform: scale(1.1); }
+
+        /* --- Contact Form --- */
+        .contact-container { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; }
+        .contact-form { background: var(--card-bg); padding: 3rem; border: 1px solid rgba(184, 134, 11, 0.1); position: relative; overflow: hidden; }
+        .form-group { margin-bottom: 2rem; }
+        .form-group label { display: block; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 2px; margin-bottom: 0.5rem; color: var(--accent); }
+        .form-group input, .form-group textarea { width: 100%; padding: 1rem 0; background: transparent; border: none; border-bottom: 1px solid rgba(0,0,0,0.1); color: var(--primary); outline: none; }
+        
+        #form-status {
+            position: absolute; inset: 0; background: var(--card-bg);
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; z-index: 10;
+        }
+
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .category-grid, .contact-container, .lookbook-grid, .boutique-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .look-1, .look-2 { grid-column: auto; grid-row: auto; }
+            .hero h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/919999999999" id="whatsapp-link" class="whatsapp-float" target="_blank">
+        <i data-lucide="message-circle"></i>
+    </a>
+
+    <nav id="navbar">
+        <a href="#" class="logo">AURA</a>
+        <div class="nav-links">
+            <a href="#categories">Collections</a>
+            <a href="#artisan">The Studio</a>
+            <a href="#shop">Boutique</a>
+            <a onclick="scrollToContact()">Contact</a>
+        </div>
+        <div class="nav-icons">
+            <button id="theme-toggle" title="Toggle Theme" style="background:none; border:none; cursor:pointer; color:inherit;">
+                <i data-lucide="sun" id="theme-icon"></i>
+            </button>
+            <i data-lucide="shopping-bag" size="22"></i>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <p>Handcrafted in India</p>
+            <h1>Artistry in Every Thread</h1>
+            <a href="#shop" class="btn">View the Lookbook</a>
+        </div>
+    </header>
+
+    <section id="categories" class="section">
+        <div class="section-label">
+            <p>Curated Crafts</p>
+            <h2>By Category</h2>
+        </div>
+        <div class="category-grid">
+            <a href="#" class="cat-item">
+                <img src="https://th.bing.com/th/id/OIP.ANxFN6fpbFRfgtRxIwt7lQHaLH?w=202&h=303&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Ceramics">
+                <h3>Studio Pottery</h3>
+            </a>
+            <a href="#" class="cat-item" style="margin-top: 60px;">
+                <img src="https://th.bing.com/th/id/OIP.e89RjKQwg4OWW99e-pMbCAHaEO?w=215&h=150&c=6&o=7&dpr=1.5&pid=1.7&rm=3" alt="Aromas">
+                <h3>Vedic Scents</h3>
+            </a>
+            <a href="#" class="cat-item">
+                <img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&q=80&w=800" alt="Textiles">
+                <h3>Hand-Loomed</h3>
+            </a>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(184, 134, 11, 0.03);">
+        <div class="section-label">
+            <p>The Journal</p>
+            <h2>Spring Lookbook '26</h2>
+        </div>
+        <div class="lookbook-grid">
+            <div class="look-item look-1"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=1200" alt="Look 1"></div>
+            <div class="look-item look-2"><img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&q=80&w=1200" alt="Look 2"></div>
+            <div class="look-item"><img src="https://images.unsplash.com/photo-1616489953149-864c29d0f952?auto=format&fit=crop&q=80&w=600" alt="Look 3"></div>
+            <div class="look-item"><img src="https://images.unsplash.com/photo-1534349762230-e0cadf78f5db?auto=format&fit=crop&q=80&w=600" alt="Look 4"></div>
+        </div>
+    </section>
+
+    <section class="process-video">
+        <div style="max-width: 800px; padding: 0 20px;">
+            <p style="letter-spacing: 5px; text-transform: uppercase; font-size: 0.8rem;">The Karigari</p>
+            <h2 class="serif" style="font-size: 3.5rem; margin: 20px 0;">Observation of a Master.</h2>
+            <div style="width: 80px; height: 80px; border: 1px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; cursor: pointer;">
+                <i data-lucide="play" fill="white"></i>
+            </div>
+            <p style="margin-top: 30px; font-weight: 300;">Watch the 12-day journey of a single Pashmina shawl.</p>
+        </div>
+    </section>
+
+    <section id="artisan" class="artisan-section">
+        <div class="artisan-image">
+            <img src="https://images.unsplash.com/photo-1459156212016-c812468e2115?auto=format&fit=crop&q=80&w=1200" alt="Artisan">
+        </div>
+        <div class="artisan-content">
+            <p style="text-transform: uppercase; letter-spacing: 4px; font-size: 0.7rem; margin-bottom: 1rem; color: var(--accent);">Our Philosophy</p>
+            <h2>Where Time Stands Still.</h2>
+            <p style="margin-bottom: 2.5rem; opacity: 0.8; font-size: 1.1rem; font-weight: 300;">We believe in 'Slow Luxury'. Our artisans from across India spend weeks perfecting a single piece, ensuring that what reaches your home is not just a product, but a legacy.</p>
+            <a href="#" class="btn" style="background: white; color: black; border: none;">Explore the Studio</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-label">
+            <p>Experience Aura</p>
+            <h2>Our Boutiques</h2>
+        </div>
+        <div class="boutique-grid">
+            <div class="boutique-card">
+                <h3 class="serif">Mumbai</h3>
+                <p style="color: var(--text-muted); margin-top: 10px;">Colaba Causeway, South Mumbai</p>
+            </div>
+            <div class="boutique-card" style="border-color: var(--accent);">
+                <h3 class="serif">Surat</h3>
+                <p style="color: var(--text-muted); margin-top: 10px;">Vesu Main Road</p>
+            </div>
+            <div class="boutique-card">
+                <h3 class="serif">New Delhi</h3>
+                <p style="color: var(--text-muted); margin-top: 10px;">Mehrauli, New Delhi</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section" style="background: var(--bg);">
+        <div class="contact-container">
+            <div class="contact-info">
+                <p style="color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; margin-bottom: 1rem;">Inquiry</p>
+                <h2 class="serif" style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 2rem;">Let’s start a conversation.</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Our curators are here to assist you with bespoke requests and collection inquiries.</p>
+                <div style="margin-bottom: 1rem;">
+                    <p style="font-size: 0.7rem; letter-spacing: 2px;">EMAIL</p>
+                    <p style="font-weight: 500;">concierge@aura-india.com</p>
+                </div>
+                <div>
+                    <p style="font-size: 0.7rem; letter-spacing: 2px;">STUDIO</p>
+                    <p style="font-weight: 500;">India</p>
+                </div>
+            </div>
+
+            <div class="contact-form" id="form-anchor">
+                <div id="form-status">
+                    <i data-lucide="check-circle" size="48"></i>
+                    <h3 class="serif" style="margin-top: 1rem; font-size: 1.5rem;">Message Sent</h3>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-muted);">Your inquiry has been received.<br>Owner will contact you soon.</p>
+                </div>
+
+                <form id="auraContactForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="client-name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea rows="4" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Submit Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: #0a0a0a; color: #888; padding: 80px 5% 40px;">
+        <div style="text-align: center;">
+            <h2 class="serif" style="color: white; letter-spacing: 10px; text-transform: uppercase;">AURA</h2>
+            <p style="margin-top: 1rem; font-size: 0.8rem;">&copy; 2026 AURA.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function scrollToContact() {
+            const contactSection = document.getElementById('contact');
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            const form = document.querySelector('.contact-form');
+            form.style.borderColor = 'var(--accent)';
+            setTimeout(() => { form.style.borderColor = 'rgba(184, 134, 11, 0.1)'; }, 2000);
+        }
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            window.scrollY > 50 ? nav.classList.add('scrolled') : nav.classList.remove('scrolled');
+        });
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            lucide.createIcons();
+        });
+
+        const contactForm = document.getElementById('auraContactForm');
+        const formStatus = document.getElementById('form-status');
+        const whatsappLink = document.getElementById('whatsapp-link');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value;
+            const phone = "919999999999"; 
+            const message = encodeURIComponent(`Namaste, I am ${name}. I just submitted an inquiry on the AURA website.`);
+            whatsappLink.href = `https://wa.me/${phone}?text=${message}`;
+
+            formStatus.style.display = 'flex';
+            setTimeout(() => {
+                formStatus.style.display = 'none';
+                contactForm.reset();
+                lucide.createIcons();
+                if(confirm("Message logged! Chat on WhatsApp now?")) {
+                    window.open(whatsappLink.href, '_blank');
+                }
+            }, 2000); 
+        });
+    </script>
+</body>
+</html>
